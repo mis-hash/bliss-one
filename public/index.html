@@ -248,6 +248,24 @@ footer{padding:24px 0 0;color:var(--muted);font-size:12px;text-align:center}
     </div>
   </section>
 
+  <section class="panel superAdminOnly hidden" id="greenApiPanel">
+    <div class="panelHead"><h3>🔗 Green API Integration</h3><span class="badge">Super Admin</span></div>
+    <div class="panelBody">
+      <div class="uploadGrid">
+        <div><label>Green API Instance ID</label><input id="greenApiInstance" placeholder="e.g. 1101123456"></div>
+        <div><label>Green API Token</label><input id="greenApiToken" type="password" placeholder="Enter Green API token"></div>
+      </div>
+      <div class="deployBox">
+        यह token अभी सिर्फ़ इस browser में (locally) save होता है — किसी server पर नहीं जाता। पूरी तरह secure रखने के लिए बाद में backend चाहिए होगा।
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+        <button class="btn" type="button" onclick="clearGreenApiCreds()">Clear</button>
+        <button class="btn primary" type="button" onclick="saveGreenApiCreds()">Save</button>
+      </div>
+      <div id="greenApiSaved" style="display:none;color:#14532d;font-size:12px;margin-top:8px">Saved to this browser.</div>
+    </div>
+  </section>
+
   <section class="panel">
     <div class="panelHead"><h3>Deployment History</h3><button class="btn">View All</button></div>
     <div class="panelBody tableWrap">
@@ -333,6 +351,29 @@ function closeSuperAdminModal(){
 }
 function showSuperAdminControls(){
   document.querySelectorAll('.superAdminOnly').forEach(el=>el.classList.remove('hidden'));
+  loadGreenApiCreds();
+}
+function saveGreenApiCreds(){
+  const instance=document.getElementById('greenApiInstance')?.value||'';
+  const token=document.getElementById('greenApiToken')?.value||'';
+  localStorage.setItem('greenApiInstance',instance);
+  localStorage.setItem('greenApiToken',token);
+  const s=document.getElementById('greenApiSaved');
+  if(s){s.style.display='block';setTimeout(()=>s.style.display='none',2000);}
+}
+function loadGreenApiCreds(){
+  const instance=document.getElementById('greenApiInstance');
+  const token=document.getElementById('greenApiToken');
+  if(instance)instance.value=localStorage.getItem('greenApiInstance')||'';
+  if(token)token.value=localStorage.getItem('greenApiToken')||'';
+}
+function clearGreenApiCreds(){
+  localStorage.removeItem('greenApiInstance');
+  localStorage.removeItem('greenApiToken');
+  const instance=document.getElementById('greenApiInstance');
+  const token=document.getElementById('greenApiToken');
+  if(instance)instance.value='';
+  if(token)token.value='';
 }
 function hideSuperAdminControls(){
   superAdminUnlocked=false;
