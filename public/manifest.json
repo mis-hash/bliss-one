@@ -1,6 +1,6 @@
 {
-  "name": "Bliss One",
-  "short_name": "Bliss One",
+  "name": "Bliss Gems One",
+  "short_name": "Bliss Gems",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

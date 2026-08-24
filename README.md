@@ -1,4 +1,4 @@
-# Bliss One
+# Bliss Gems One
 
 Static website deployed to **Firebase Hosting** (Spark / Free plan) with automatic deploys from GitHub Actions.
 
