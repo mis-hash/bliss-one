@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bliss Gems One</title>
+<style>
+:root{
+  --bg:#f5f7f6;
+  --card:#ffffff;
+  --text:#173124;
+  --muted:#6b7b71;
+  --line:#dfe7e2;
+  --green:#14532d;
+  --green2:#1f7a45;
+  --soft:#eaf4ee;
+  --warn:#fff7dd;
+  --shadow:0 10px 30px rgba(21,83,45,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{
+  position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)
+}
+.topbar{
+  max-width:1400px;margin:auto;padding:14px 18px;display:flex;gap:12px;
+  align-items:center;justify-content:space-between
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:44px;height:44px;border-radius:12px;background:var(--green);color:white;
+  display:grid;place-items:center;font-size:22px;font-weight:800;box-shadow:var(--shadow)
+}
+.brand h1{font-size:20px;margin:0}.brand small{color:var(--muted)}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{
+  border:1px solid var(--line);background:white;color:var(--text);
+  padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer
+}
+.btn.primary{background:var(--green);color:white;border-color:var(--green)}
+.btn.soft{background:var(--soft);color:var(--green);border-color:#cce0d3}
+.page{max-width:1400px;margin:auto;padding:22px 18px 40px}
+.hero{
+  background:linear-gradient(135deg,#163e29,#1d6b3b);color:white;
+  border-radius:20px;padding:26px;display:grid;grid-template-columns:1.7fr 1fr;
+  gap:20px;box-shadow:var(--shadow)
+}
+.hero h2{font-size:30px;margin:0 0 8px}.hero p{margin:0;color:#dbe9df;line-height:1.5}
+.heroStats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:rgba(255,255,255,.12);padding:14px;border-radius:14px}
+.stat b{display:block;font-size:22px}.stat small{color:#dbe9df}
+.toolbar{
+  display:flex;gap:10px;align-items:center;justify-content:space-between;
+  margin:20px 0 12px
+}
+.search{flex:1;max-width:520px;display:flex;gap:8px}
+input,select{
+  width:100%;padding:12px 13px;border:1px solid var(--line);
+  border-radius:10px;background:white;font-size:14px
+}
+.sectionTitle{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
+.sectionTitle h3{margin:0;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.appCard{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  box-shadow:0 4px 16px rgba(0,0,0,.035);display:flex;flex-direction:column;gap:12px
+}
+.appHead{display:flex;gap:12px;align-items:center}
+.appIcon{
+  width:46px;height:46px;border-radius:12px;background:var(--soft);display:grid;
+  place-items:center;font-size:23px
+}
+.appHead h4{margin:0 0 4px;font-size:16px}.appHead small{color:var(--muted)}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;border-radius:999px;
+  padding:5px 8px;font-size:11px;font-weight:800;background:#eaf8ef;color:#176236
+}
+.dot{width:7px;height:7px;border-radius:50%;background:#27a85b}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.meta div{background:#fafcfb;border:1px solid #edf1ef;border-radius:10px;padding:9px}
+.meta small{display:block;color:var(--muted);font-size:10px}.meta b{font-size:12px}
+.cardActions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cardActions .btn{padding:9px 10px}
+.panel{
+  margin-top:22px;background:white;border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);overflow:hidden
+}
+.panelHead{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.panelHead h3{margin:0;font-size:17px}
+.panelBody{padding:18px}
+.uploadGrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+.drop{
+  grid-column:1/-1;border:2px dashed #b9c9bf;border-radius:14px;padding:26px;
+  text-align:center;background:#fbfdfb;color:var(--muted)
+}
+.drop strong{display:block;color:var(--green);margin-bottom:5px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.step{padding:11px;border-radius:10px;background:#f8faf9;border:1px solid var(--line);font-size:12px;text-align:center}
+.step.done{background:#eaf8ef;border-color:#cfe8d7;color:#176236}
+.deployBox{margin-top:14px;padding:12px;border:1px solid #f0df9e;background:var(--warn);border-radius:12px;font-size:12px}
+.tableWrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;font-size:12px}
+th{color:var(--muted);font-size:11px}
+footer{padding:24px 0 0;color:var(--muted);font-size:12px;text-align:center}
+.hidden{display:none!important}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.uploadGrid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+  .topbar{padding:10px}.brand small{display:none}.actions .btn:nth-child(1){display:none}
+  .page{padding:12px 8px 28px}.hero{padding:18px;border-radius:14px}.hero h2{font-size:23px}
+  .heroStats{grid-template-columns:1fr 1fr 1fr}.stat{padding:10px}.stat b{font-size:18px}
+  .toolbar{align-items:stretch;flex-direction:column}.search{max-width:none}
+  .grid{grid-template-columns:1fr}.appCard{border-radius:14px}
+  .uploadGrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
+  .panelBody{padding:12px}.drop{padding:20px 10px}
+  .btn{min-height:44px} input,select{min-height:46px;font-size:16px}
+}
+</style>
+
+<style id="hidden-admin-style">
+.adminModal{
+  position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);
+  display:grid;place-items:center;padding:14px
+}
+.adminBox{
+  width:min(420px,100%);background:#fff;border-radius:16px;
+  border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.22);overflow:hidden
+}
+.adminHead{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 16px;border-bottom:1px solid var(--line)
+}
+.adminBody{padding:16px}
+.adminBox.wide{width:min(760px,100%)}
+#secretBlissOneLogo{cursor:default;user-select:none;-webkit-user-select:none}
+.zipViewerLayout{display:grid;grid-template-columns:220px 1fr;gap:0;min-height:360px;max-height:70vh}
+.zipFileList{border-right:1px solid var(--line);overflow:auto;padding:8px}
+.zipFileItem{padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;word-break:break-all}
+.zipFileItem:hover{background:#f1f4f2}
+.zipEditorPane{padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.zipEditorPane textarea{width:100%;flex:1;min-height:280px;font-family:ui-monospace,Consolas,monospace;font-size:13px;padding:10px;border:1px solid var(--line);border-radius:10px;resize:vertical}
+</style>
+
+
+<style id="card-action-hidden-update-fix">
+.cardActions:has(.superAdminOnly.hidden) .btn:not(.hidden){
+  grid-column:1/-1;
+}
+</style>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14532d">
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand" id="secretBlissOneLogo" title="Bliss Gems One">
+      <div class="logo">BG1</div>
+      <div><h1>Bliss Gems One</h1><small>Internal App Hub</small></div>
+    </div>
+    <div class="actions">
+      <div style="position:relative">
+        <button class="btn soft" id="staffLoginBtn" onclick="openStaffLoginModal()">👤 Staff Login</button>
+        <div class="hidden" id="staffUserMenu" style="position:absolute;top:calc(100% + 6px);right:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.15);min-width:180px;overflow:hidden;z-index:50">
+          <div id="staffUserMenuName" style="padding:10px 14px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)"></div>
+          <button class="btn" style="width:100%;border:none;border-radius:0;text-align:left" onclick="staffLogout()">Logout</button>
+        </div>
+      </div>
+      <button class="btn soft superAdminOnly hidden" onclick="document.getElementById('userManagePanel').scrollIntoView({behavior:'smooth'})">⚙ Manage</button>
+      <button class="btn primary superAdminOnly hidden" onclick="document.getElementById('uploadPanel').scrollIntoView({behavior:'smooth'})">＋ Add App</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <div>
+      <h2>All Bliss apps. One place.</h2>
+      <p>Upload, publish, update and open your internal business apps from a single dashboard. GitHub + Firebase deployment can be connected behind this portal.</p>
+    </div>
+    <div class="heroStats">
+      <div class="stat"><b id="heroLiveApps">0</b><small>Saved Apps</small></div>
+      <div class="stat"><b>0</b><small>Updates</small></div>
+      <div class="stat"><b>100%</b><small>Online</small></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="search">
+      <input id="appSearch" placeholder="Search apps..." oninput="filterApps()">
+      <select id="statusFilter" onchange="filterApps()" style="max-width:180px">
+        <option value="">All Status</option>
+        <option>Live</option>
+        <option>Draft</option>
+      </select>
+    </div>
+    <button class="btn" onclick="alert('Recent activity panel can be added here.')">Recent Activity</button>
+  </div>
+
+  <div class="hidden" id="liveAppsSection">
+    <div class="sectionTitle"><h3>🌐 Live Apps</h3><small style="color:var(--muted)">सबको हर browser/device में दिखती हैं</small></div>
+    <section class="grid" id="liveAppsGrid"></section>
+  </div>
+
+  <div class="sectionTitle"><h3>My Apps (drafts, इसी browser में)</h3><small style="color:var(--muted)">Mobile + Desktop ready</small></div>
+  <section class="grid" id="appsGrid">
+    <div id="emptyAppsState" style="grid-column:1/-1"></div>
+  </section>
+
+  <section class="panel superAdminOnly hidden" id="uploadPanel">
+    <div class="panelHead"><h3>＋ Add / Update App</h3><span class="badge">Super Admin</span></div>
+    <div class="panelBody">
+      <div class="uploadGrid">
+        <div><label>App Name</label><input id="newAppName" placeholder="e.g. Parcel Dispatch"></div>
+        <div><label>App Slug</label><input id="newAppSlug" placeholder="parcel-dispatch"></div>
+        <div><label>Version</label><input id="newVersion" value="v1.0"></div>
+        <div class="drop" id="dropZone">
+          <strong>Drop ZIP file here</strong>
+          or click to select app ZIP
+          <input id="zipFile" type="file" accept=".zip" style="margin-top:12px;max-width:320px">
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">1. ZIP Selected</div>
+        <div class="step">2. Validate</div>
+        <div class="step">3. Saved in browser</div>
+      </div>
+
+      <div class="deployBox">
+        यह ZIP सिर्फ़ इसी browser में (अलग-अलग app के नाम से, बिना मिले-जुले) save होता है। इसे असल में <b>live</b> करने के लिए नीचे "Download ZIP" करके GitHub पर upload करें — Firebase अपने-आप deploy कर देगा।
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+        <button class="btn primary" onclick="publishApp()">Save App ZIP</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel superAdminOnly hidden" id="greenApiPanel">
+    <div class="panelHead"><h3>🔗 Green API Integration</h3><span class="badge">Super Admin</span></div>
+    <div class="panelBody">
+      <div class="uploadGrid">
+        <div><label>Green API Instance ID</label><input id="greenApiInstance" placeholder="e.g. 1101123456"></div>
+        <div><label>Green API Token</label><input id="greenApiToken" type="password" placeholder="Enter Green API token"></div>
+      </div>
+      <div class="deployBox">
+        यह token अभी सिर्फ़ इस browser में (locally) save होता है — किसी server पर नहीं जाता। पूरी तरह secure रखने के लिए बाद में backend चाहिए होगा।
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+        <button class="btn" type="button" onclick="clearGreenApiCreds()">Clear</button>
+        <button class="btn primary" type="button" onclick="saveGreenApiCreds()">Save</button>
+      </div>
+      <div id="greenApiSaved" style="display:none;color:#14532d;font-size:12px;margin-top:8px">Saved to this browser.</div>
+    </div>
+  </section>
+
+  <section class="panel superAdminOnly hidden" id="githubTokenPanel">
+    <div class="panelHead"><h3>🐙 GitHub Push (Direct Deploy)</h3><span class="badge">Super Admin</span></div>
+    <div class="panelBody">
+      <div class="uploadGrid">
+        <div style="grid-column:1/-1"><label>GitHub Personal Access Token (repo scope)</label><input id="githubToken" type="password" placeholder="ghp_..."></div>
+      </div>
+      <div class="deployBox">
+        यह token सिर्फ़ इस browser में save होता है और सीधे GitHub को भेजा जाता है (किसी और server से नहीं गुज़रता)। Repo: <b>mis-hash/bliss-gems-one</b>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+        <button class="btn" type="button" onclick="clearGithubToken()">Clear</button>
+        <button class="btn primary" type="button" onclick="saveGithubToken()">Save</button>
+      </div>
+      <div id="githubTokenSaved" style="display:none;color:#14532d;font-size:12px;margin-top:8px">Saved to this browser.</div>
+    </div>
+  </section>
+
+  <section class="panel superAdminOnly hidden" id="userManagePanel">
+    <div class="panelHead"><h3>⚙ Manage — Users</h3><span class="badge">Super Admin</span></div>
+    <div class="panelBody">
+      <div id="adminAuthStatus" class="deployBox">Checking admin login…</div>
+
+      <div id="createUserBox" style="margin-top:14px">
+        <div class="uploadGrid">
+          <div><label>Name</label><input id="newUserName" placeholder="e.g. Ramesh Kumar"></div>
+          <div><label>Email</label><input id="newUserEmail" type="email" placeholder="staff@example.com"></div>
+          <div><label>Password</label><input id="newUserPassword" type="password" placeholder="min 6 characters"></div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+          <button class="btn primary" type="button" onclick="createStaffUser()">Create Doer Account</button>
+        </div>
+        <div id="createUserMsg" style="font-size:12px;margin-top:8px"></div>
+      </div>
+
+      <div style="margin-top:18px">
+        <div class="sectionTitle" style="margin:0 0 8px"><h3 style="font-size:15px">Staff Accounts</h3><button class="btn" onclick="loadUsersList()">Refresh</button></div>
+        <div class="tableWrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
+            <tbody id="usersTableBody"><tr><td colspan="4" style="text-align:center;color:var(--muted)">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panelHead"><h3>Deployment History</h3><button class="btn">View All</button></div>
+    <div class="panelBody tableWrap">
+      <table>
+        <thead><tr><th>App</th><th>Version</th><th>Source</th><th>Status</th><th>Deployed</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td colspan="6" style="text-align:center;color:var(--muted)">No deployments yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  
+<div class="adminModal hidden" id="superAdminModal">
+  <div class="adminBox">
+    <div class="adminHead">
+      <b>Super Admin Access</b>
+      <button class="btn" type="button" onclick="closeSuperAdminModal()">✕</button>
+    </div>
+    <div class="adminBody">
+      <label>Password</label>
+      <input type="password" id="superAdminPassword" placeholder="Enter Super Admin password"
+             onkeydown="if(event.key==='Enter')unlockSuperAdmin()">
+      <button class="btn primary" type="button" onclick="unlockSuperAdmin()" style="width:100%;margin-top:10px">
+        Unlock Backend
+      </button>
+      <div id="superAdminError" style="display:none;color:#a12222;font-size:12px;margin-top:8px">
+        Incorrect password.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="adminModal hidden" id="staffLoginModal">
+  <div class="adminBox">
+    <div class="adminHead">
+      <b>Staff Login</b>
+      <button class="btn" type="button" onclick="closeStaffLoginModal()">✕</button>
+    </div>
+    <div class="adminBody">
+      <label>Email</label>
+      <input type="email" id="staffLoginEmail" placeholder="you@example.com">
+      <div style="height:8px"></div>
+      <label>Password</label>
+      <input type="password" id="staffLoginPassword" placeholder="Password"
+             onkeydown="if(event.key==='Enter')staffLogin()">
+      <button class="btn primary" type="button" onclick="staffLogin()" style="width:100%;margin-top:10px">
+        Login
+      </button>
+      <div id="staffLoginMsg" style="font-size:12px;margin-top:8px"></div>
+      <div id="staffLoggedInBox" class="hidden" style="margin-top:8px;font-size:13px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="adminModal hidden" id="adminFirebaseModal">
+  <div class="adminBox">
+    <div class="adminHead">
+      <b>Admin Firebase Login</b>
+      <button class="btn" type="button" onclick="closeAdminFirebaseModal()">✕</button>
+    </div>
+    <div class="adminBody">
+      <div class="deployBox" style="margin-bottom:12px">
+        User-management सुरक्षित रखने के लिए admin को भी एक बार Firebase से login करना होगा। पहली बार इस्तेमाल कर रहे हैं तो नीचे "Create Admin Account" पर click करें।
+      </div>
+      <label>Email</label>
+      <input type="email" id="adminFbEmail" placeholder="admin@example.com">
+      <div style="height:8px"></div>
+      <label>Password</label>
+      <input type="password" id="adminFbPassword" placeholder="min 6 characters">
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn" type="button" onclick="adminFirebaseSignUp()" style="flex:1">Create Admin Account</button>
+        <button class="btn primary" type="button" onclick="adminFirebaseSignIn()" style="flex:1">Login</button>
+      </div>
+      <button class="btn" type="button" onclick="adminFirebaseForgotPassword()" style="width:100%;margin-top:8px">Forgot Password?</button>
+      <div id="adminFbMsg" style="font-size:12px;margin-top:8px"></div>
+      <div class="deployBox" style="margin-top:12px">
+        पहली बार account बनाने के बाद, Firebase Console → Firestore Database → <code>users</code> collection → अपने account वाले document में जाकर <code>role</code> field को <code>"doer"</code> से <code>"admin"</code> कर दें (सिर्फ़ एक बार करना है)।
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="adminModal hidden" id="zipViewerModal">
+  <div class="adminBox wide">
+    <div class="adminHead">
+      <b id="zipViewerTitle">App files</b>
+      <button class="btn" type="button" onclick="closeZipViewer()">✕</button>
+    </div>
+    <div class="zipViewerLayout">
+      <div class="zipFileList" id="zipFileList"></div>
+      <div class="zipEditorPane" id="zipEditorHint" style="color:var(--muted);justify-content:center;align-items:center;text-align:center">
+        बाईं तरफ़ किसी text/code file पर click करें उसे देखने/edit करने के लिए। Image/binary files सिर्फ़ ZIP download करके ही edit हो सकती हैं।
+      </div>
+      <div class="zipEditorPane hidden" id="zipEditorWrap">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b id="zipEditorFileName" style="font-size:13px"></b>
+          <div style="display:flex;gap:8px">
+            <button class="btn" type="button" onclick="cancelZipFileEdit()">Cancel</button>
+            <button class="btn primary" type="button" onclick="saveZipFileEdit()">Save</button>
+          </div>
+        </div>
+        <textarea id="zipEditorTextarea" spellcheck="false"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Bliss Gems One • Private Internal App Store</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDxcG_Z24Bv3cAP0IJsMxhUSMdh_9TYWEg",
+  authDomain: "bliss-gems-one.firebaseapp.com",
+  projectId: "bliss-gems-one",
+  storageBucket: "bliss-gems-one.firebasestorage.app",
+  messagingSenderId: "702608135517",
+  appId: "1:702608135517:web:d848197040efb3be5f04b4"
+};
+firebase.initializeApp(firebaseConfig);
+const fbAuth = firebase.auth();
+const fbDb = firebase.firestore();
+
+/* ===== Staff (public) login ===== */
+function openStaffLoginModal(){
+  document.getElementById('staffLoginModal')?.classList.remove('hidden');
+  document.getElementById('staffLoginMsg').textContent='';
+  const box=document.getElementById('staffLoggedInBox');
+  const cur=fbAuth.currentUser;
+  if(cur){
+    box.classList.remove('hidden');
+    box.innerHTML='Logged in as <b>'+(cur.email||'')+'</b> &nbsp; <button class="btn" type="button" onclick="staffLogout()">Logout</button>';
+  } else {
+    box.classList.add('hidden');
+  }
+}
+function closeStaffLoginModal(){
+  document.getElementById('staffLoginModal')?.classList.add('hidden');
+}
+function staffLogin(){
+  const email=document.getElementById('staffLoginEmail').value.trim();
+  const pass=document.getElementById('staffLoginPassword').value;
+  const msg=document.getElementById('staffLoginMsg');
+  msg.style.color='';msg.textContent='Logging in…';
+  fbAuth.signInWithEmailAndPassword(email,pass).then(()=>{
+    closeStaffLoginModal();
+    updateStaffHeaderLabel();
+  }).catch(err=>{
+    msg.style.color='#a12222';msg.textContent=err.message;
+  });
+}
+function toggleStaffUserMenu(){
+  document.getElementById('staffUserMenu')?.classList.toggle('hidden');
+}
+async function updateStaffHeaderLabel(){
+  const btn=document.getElementById('staffLoginBtn');
+  const menu=document.getElementById('staffUserMenu');
+  if(!btn)return;
+  const user=fbAuth.currentUser;
+  if(!user){
+    btn.textContent='👤 Staff Login';
+    btn.onclick=openStaffLoginModal;
+    menu?.classList.add('hidden');
+    return;
+  }
+  let name=user.email;
+  try{
+    const doc=await fbDb.collection('users').doc(user.uid).get();
+    if(doc.exists && doc.data().name) name=doc.data().name;
+  }catch(e){}
+  btn.textContent='👤 '+name+' ▾';
+  btn.onclick=toggleStaffUserMenu;
+  const nameBox=document.getElementById('staffUserMenuName');
+  if(nameBox)nameBox.textContent='Logged in: '+name;
+}
+fbAuth.onAuthStateChanged(()=>updateStaffHeaderLabel());
+document.addEventListener('click',(e)=>{
+  const menu=document.getElementById('staffUserMenu');
+  const btn=document.getElementById('staffLoginBtn');
+  if(menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && e.target!==btn){
+    menu.classList.add('hidden');
+  }
+});
+function staffLogout(){
+  fbAuth.signOut().then(()=>updateStaffHeaderLabel());
+}
+
+/* ===== Admin Firebase auth (separate from the local Super Admin password) ===== */
+function openAdminFirebaseModal(){
+  document.getElementById('adminFirebaseModal')?.classList.remove('hidden');
+  document.getElementById('adminFbMsg').textContent='';
+}
+function closeAdminFirebaseModal(){
+  document.getElementById('adminFirebaseModal')?.classList.add('hidden');
+}
+function adminFirebaseSignUp(){
+  const email=document.getElementById('adminFbEmail').value.trim();
+  const pass=document.getElementById('adminFbPassword').value;
+  const msg=document.getElementById('adminFbMsg');
+  if(!email||pass.length<6){msg.style.color='#a12222';msg.textContent='Valid email aur kam se kam 6 character ka password daalein.';return;}
+  msg.style.color='';msg.textContent='Creating account…';
+  fbAuth.createUserWithEmailAndPassword(email,pass).then(async cred=>{
+    await fbDb.collection('users').doc(cred.user.uid).set({
+      name:email.split('@')[0],email,role:'doer',createdAt:Date.now()
+    });
+    msg.style.color='#176236';
+    msg.textContent='Account ban gaya. Ab Firestore console me is account ka role "doer" se "admin" karein, phir dobara login karein.';
+    refreshAdminAuthStatus();
+  }).catch(err=>{msg.style.color='#a12222';msg.textContent=err.message;});
+}
+function adminFirebaseSignIn(){
+  const email=document.getElementById('adminFbEmail').value.trim();
+  const pass=document.getElementById('adminFbPassword').value;
+  const msg=document.getElementById('adminFbMsg');
+  msg.style.color='';msg.textContent='Logging in…';
+  fbAuth.signInWithEmailAndPassword(email,pass).then(()=>{
+    msg.style.color='#176236';msg.textContent='Login successful.';
+    closeAdminFirebaseModal();
+    refreshAdminAuthStatus();
+  }).catch(err=>{msg.style.color='#a12222';msg.textContent=err.message;});
+}
+function adminFirebaseForgotPassword(){
+  const email=document.getElementById('adminFbEmail').value.trim();
+  const msg=document.getElementById('adminFbMsg');
+  if(!email){msg.style.color='#a12222';msg.textContent='पहले ऊपर Email भरें, फिर "Forgot Password?" दबाएँ।';return;}
+  msg.style.color='';msg.textContent='Reset email भेज रहे हैं…';
+  fbAuth.sendPasswordResetEmail(email).then(()=>{
+    msg.style.color='#176236';msg.textContent='"'+email+'" पर password reset link भेज दिया गया है — inbox check करें।';
+  }).catch(err=>{msg.style.color='#a12222';msg.textContent=err.message;});
+}
+async function refreshAdminAuthStatus(){
+  const box=document.getElementById('adminAuthStatus');
+  if(!box)return;
+  const user=fbAuth.currentUser;
+  if(!user){
+    box.innerHTML='आप अभी Firebase से admin login नहीं हैं। <button class="btn primary" type="button" onclick="openAdminFirebaseModal()">Admin Firebase Login</button>';
+    document.getElementById('createUserBox').classList.add('hidden');
+    document.getElementById('usersTableBody').innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--muted)">Admin login karein pehle</td></tr>';
+    return;
+  }
+  const doc=await fbDb.collection('users').doc(user.uid).get();
+  const role=doc.exists?doc.data().role:'(no profile)';
+  if(role==='admin'){
+    box.innerHTML='Firebase Admin: <b>'+user.email+'</b> (role: admin) &nbsp; <button class="btn" type="button" onclick="fbAuth.signOut().then(refreshAdminAuthStatus)">Sign out</button>';
+    document.getElementById('createUserBox').classList.remove('hidden');
+    loadUsersList();
+  } else {
+    box.innerHTML='Signed in as <b>'+user.email+'</b> लेकिन role "admin" नहीं है (अभी: '+role+')। Firestore console में role बदलें, फिर page reload करें।';
+    document.getElementById('createUserBox').classList.add('hidden');
+    document.getElementById('usersTableBody').innerHTML='';
+  }
+}
+
+async function createStaffUser(){
+  const name=document.getElementById('newUserName').value.trim();
+  const email=document.getElementById('newUserEmail').value.trim();
+  const pass=document.getElementById('newUserPassword').value;
+  const msg=document.getElementById('createUserMsg');
+  if(!name||!email||pass.length<6){msg.style.color='#a12222';msg.textContent='Naam, email aur kam se kam 6-character password bharein.';return;}
+  msg.style.color='';msg.textContent='Creating…';
+  const secondaryApp=firebase.initializeApp(firebaseConfig,'Secondary-'+Date.now());
+  try{
+    const cred=await secondaryApp.auth().createUserWithEmailAndPassword(email,pass);
+    await secondaryApp.firestore().collection('users').doc(cred.user.uid).set({
+      name,email,role:'doer',createdAt:Date.now()
+    });
+    await secondaryApp.auth().signOut();
+    msg.style.color='#176236';msg.textContent='"'+name+'" ka Doer account ban gaya.';
+    document.getElementById('newUserName').value='';
+    document.getElementById('newUserEmail').value='';
+    document.getElementById('newUserPassword').value='';
+    loadUsersList();
+  }catch(err){
+    msg.style.color='#a12222';msg.textContent=err.message;
+  }finally{
+    secondaryApp.delete();
+  }
+}
+
+async function loadUsersList(){
+  const tbody=document.getElementById('usersTableBody');
+  if(!tbody)return;
+  tbody.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--muted)">Loading…</td></tr>';
+  try{
+    const snap=await fbDb.collection('users').get();
+    if(snap.empty){
+      tbody.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--muted)">Koi staff account nahi hai</td></tr>';
+      return;
+    }
+    tbody.innerHTML='';
+    snap.forEach(doc=>{
+      const d=doc.data();
+      const tr=document.createElement('tr');
+      const otherRole=d.role==='admin'?'doer':'admin';
+      tr.innerHTML='<td></td><td></td><td></td><td></td>';
+      tr.children[0].textContent=d.name||'';
+      tr.children[1].textContent=d.email||'';
+      tr.children[2].textContent=d.role||'';
+      const btnRole=document.createElement('button');
+      btnRole.className='btn';btnRole.textContent='Make '+otherRole;
+      btnRole.onclick=()=>setUserRole(doc.id,otherRole);
+      const btnDel=document.createElement('button');
+      btnDel.className='btn';btnDel.style.marginLeft='6px';btnDel.textContent='Remove';
+      btnDel.onclick=()=>removeUser(doc.id);
+      tr.children[3].append(btnRole,btnDel);
+      tbody.appendChild(tr);
+    });
+  }catch(err){
+    tbody.innerHTML='<tr><td colspan="4" style="text-align:center;color:#a12222">'+err.message+'</td></tr>';
+  }
+}
+async function setUserRole(uid,role){
+  await fbDb.collection('users').doc(uid).update({role});
+  loadUsersList();
+}
+async function removeUser(uid){
+  if(!confirm('Is staff account ki profile hata dein? (Login khud alag se Firebase console se hataana hoga)'))return;
+  await fbDb.collection('users').doc(uid).delete();
+  loadUsersList();
+}
+
+function filterApps(){
+  const q=(document.getElementById('appSearch').value||'').toLowerCase();
+  const s=document.getElementById('statusFilter').value;
+  document.querySelectorAll('.appCard').forEach(c=>{
+    const okName=c.dataset.name.includes(q);
+    const okStatus=!s||c.dataset.status===s;
+    c.style.display=(okName&&okStatus)?'flex':'none';
+  });
+}
+function openDemo(name){alert(name+' would open from its live Bliss Gems One URL.');}
+function showUpdate(slug,name){
+  document.getElementById('newAppName').value=name;
+  document.getElementById('newAppSlug').value=slug;
+  document.getElementById('uploadPanel').scrollIntoView({behavior:'smooth'});
+}
+
+/* ===== Saved Apps: each app's ZIP stored separately in this browser (IndexedDB), keyed by slug so they never clash ===== */
+const APPS_DB_NAME='blissAppsDB';
+const APPS_STORE='apps';
+function openAppsDB(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open(APPS_DB_NAME,1);
+    req.onupgradeneeded=()=>{ req.result.createObjectStore(APPS_STORE,{keyPath:'slug'}); };
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+}
+async function saveAppRecord(record){
+  const db=await openAppsDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(APPS_STORE,'readwrite');
+    tx.objectStore(APPS_STORE).put(record);
+    tx.oncomplete=()=>resolve();
+    tx.onerror=()=>reject(tx.error);
+  });
+}
+async function getAllAppRecords(){
+  const db=await openAppsDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(APPS_STORE,'readonly');
+    const req=tx.objectStore(APPS_STORE).getAll();
+    req.onsuccess=()=>resolve(req.result||[]);
+    req.onerror=()=>reject(req.error);
+  });
+}
+async function getAppRecord(slug){
+  const db=await openAppsDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(APPS_STORE,'readonly');
+    const req=tx.objectStore(APPS_STORE).get(slug);
+    req.onsuccess=()=>resolve(req.result||null);
+    req.onerror=()=>reject(req.error);
+  });
+}
+async function deleteAppRecord(slug){
+  const db=await openAppsDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(APPS_STORE,'readwrite');
+    tx.objectStore(APPS_STORE).delete(slug);
+    tx.oncomplete=()=>resolve();
+    tx.onerror=()=>reject(tx.error);
+  });
+}
+function slugify(s){
+  return (s||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-+|-+$)/g,'')||('app-'+Date.now());
+}
+async function publishApp(){
+  const name=document.getElementById('newAppName').value.trim();
+  const slugRaw=document.getElementById('newAppSlug').value.trim();
+  const version=document.getElementById('newVersion').value.trim()||'v1.0';
+  const zipFile=document.getElementById('zipFile').files[0];
+  if(!name){alert('Enter App Name');return}
+  if(!zipFile){alert('Select ZIP file');return}
+  const slug=slugify(slugRaw||name);
+  const steps=[...document.querySelectorAll('.step')];
+  steps.forEach(s=>s.classList.remove('done'));
+  let i=0;
+  const t=setInterval(async ()=>{
+    steps[i]?.classList.add('done');i++;
+    if(i>=steps.length){
+      clearInterval(t);
+      await saveAppRecord({slug,name,version,zipBlob:zipFile,savedAt:Date.now()});
+      document.getElementById('newAppName').value='';
+      document.getElementById('newAppSlug').value='';
+      document.getElementById('zipFile').value='';
+      await renderSavedApps();
+      alert('"'+name+'" ka ZIP is browser mein slug "'+slug+'" ke naam se alag save ho gaya (koi doosri app se clash nahi hoga).\n\nLIVE karne ke liye: neeche is app ke card par "Download ZIP" dabaakar GitHub par upload karein — Firebase apne-aap deploy kar dega.');
+    }
+  },300);
+}
+
+async function renderSavedApps(){
+  const records=await getAllAppRecords();
+  document.querySelectorAll('#appsGrid .appCard[data-dynamic]').forEach(el=>el.remove());
+  const empty=document.getElementById('emptyAppsState');
+  const grid=document.getElementById('appsGrid');
+  const heroCount=document.getElementById('heroLiveApps');
+  if(heroCount)heroCount.textContent=String(records.length);
+  if(!records.length){
+    if(empty)empty.style.display='block';
+    return;
+  }
+  if(empty)empty.style.display='none';
+  records.sort((a,b)=>b.savedAt-a.savedAt).forEach(r=>{
+    const card=document.createElement('div');
+    card.className='appCard';
+    card.dataset.dynamic='1';
+    card.dataset.name=r.name.toLowerCase();
+    card.dataset.status='Draft';
+    const sizeKb=Math.max(1,Math.round(r.zipBlob.size/1024));
+    card.innerHTML='<div class="appHead"><div class="appIcon">📦</div><div><h4></h4><small></small></div></div>'+
+      '<div><span class="badge"><span class="dot"></span> Saved (this browser)</span></div>'+
+      '<div class="meta"><div><small>Version</small><b></b></div><div><small>Size</small><b>'+sizeKb+' KB</b></div></div>'+
+      '<div class="cardActions"><a class="btn primary" style="grid-column:1/-1;text-align:center;text-decoration:none" href="/'+r.slug+'/" target="_blank" rel="noopener">🔗 Open App</a></div>'+
+      '<div class="cardActions superAdminOnly'+(superAdminUnlocked?'':' hidden')+'"></div>';
+    card.querySelector('h4').textContent=r.name;
+    card.querySelector('small').textContent='slug: '+r.slug;
+    card.querySelector('.meta b').textContent=r.version;
+    const actions=card.querySelectorAll('.cardActions')[1];
+    const btnPush=document.createElement('button');btnPush.className='btn primary';btnPush.textContent='🚀 Push to GitHub';btnPush.onclick=()=>pushAppToGitHub(r.slug);
+    const btnView=document.createElement('button');btnView.className='btn';btnView.textContent='Open Files';btnView.onclick=()=>openZipViewer(r.slug);
+    const btnUpdate=document.createElement('button');btnUpdate.className='btn';btnUpdate.textContent='Update ZIP';btnUpdate.onclick=()=>showUpdate(r.slug,r.name);
+    const btnDl=document.createElement('button');btnDl.className='btn';btnDl.textContent='Download ZIP';btnDl.onclick=()=>downloadAppZip(r.slug);
+    const btnDel=document.createElement('button');btnDel.className='btn';btnDel.textContent='Delete';btnDel.onclick=()=>deleteApp(r.slug);
+    actions.append(btnPush,btnView,btnUpdate,btnDl,btnDel);
+    grid.appendChild(card);
+  });
+}
+
+async function deleteApp(slug){
+  if(!confirm('Is app ki saved ZIP ko is browser se delete kar dein? Yeh undo nahi ho sakta.'))return;
+  await deleteAppRecord(slug);
+  await renderSavedApps();
+}
+
+/* ===== GitHub token (for direct push-to-deploy) ===== */
+const GH_OWNER='mis-hash', GH_REPO='bliss-gems-one', GH_BRANCH='main';
+function saveGithubToken(){
+  const t=document.getElementById('githubToken').value.trim();
+  localStorage.setItem('ghToken',t);
+  const s=document.getElementById('githubTokenSaved');
+  if(s){s.style.display='block';setTimeout(()=>s.style.display='none',2000);}
+}
+function loadGithubToken(){
+  const el=document.getElementById('githubToken');
+  if(el)el.value=localStorage.getItem('ghToken')||'';
+}
+function clearGithubToken(){
+  localStorage.removeItem('ghToken');
+  const el=document.getElementById('githubToken');
+  if(el)el.value='';
+}
+
+async function pushAppToGitHub(slug){
+  const token=localStorage.getItem('ghToken')||'';
+  if(!token){alert('पहले "🐙 GitHub Push" panel में अपना GitHub token save करें।');return;}
+  const r=await getAppRecord(slug);
+  if(!r)return;
+  if(!confirm('"'+r.name+'" को GitHub पर push करके live करें?'))return;
+  const zip=await JSZip.loadAsync(r.zipBlob);
+  const names=Object.keys(zip.files).filter(n=>!zip.files[n].dir);
+  if(!names.length){alert('इस ZIP में कोई file नहीं है।');return;}
+  const htmlFiles=names.filter(n=>n.toLowerCase().endsWith('.html'));
+  const hasIndex=names.some(n=>n.toLowerCase()==='index.html');
+  const autoIndexFrom=(!hasIndex && htmlFiles.length===1)?htmlFiles[0]:null;
+  const headers={Authorization:'token '+token,Accept:'application/vnd.github+json'};
+  let done=0;
+  for(const name of names){
+    done++;
+    try{
+      const base64=await zip.file(name).async('base64');
+      const outName=(name===autoIndexFrom)?'index.html':name;
+      const path='public/'+slug+'/'+outName;
+      const apiUrl='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/'+encodeURI(path);
+      let sha=undefined;
+      const getRes=await fetch(apiUrl+'?ref='+GH_BRANCH,{headers});
+      if(getRes.ok){ const j=await getRes.json(); sha=j.sha; }
+      const putRes=await fetch(apiUrl,{
+        method:'PUT',
+        headers:{...headers,'Content-Type':'application/json'},
+        body:JSON.stringify({
+          message:'Deploy app "'+r.name+'" ('+name+') via admin panel',
+          content:base64,
+          branch:GH_BRANCH,
+          ...(sha?{sha}:{})
+        })
+      });
+      if(!putRes.ok){
+        const err=await putRes.json().catch(()=>({}));
+        throw new Error((err.message||putRes.status)+' — '+name);
+      }
+    }catch(err){
+      alert('Push रुक गया ('+done+'/'+names.length+' files) — गलती: '+err.message);
+      return;
+    }
+  }
+  try{
+    await updateAppsRegistry(headers,slug,r.name);
+  }catch(err){
+    alert('App live हो गई, लेकिन "Live Apps" list update करने में गलती हुई: '+err.message);
+  }
+  alert('"'+r.name+'" की सभी '+names.length+' files GitHub पर push हो गईं।\n\nकुछ ही मिनट में यहाँ live होगी:\nhttps://bliss-gems-one.web.app/'+slug+'/');
+}
+
+async function updateAppsRegistry(headers,slug,name){
+  const apiUrl='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/public/apps.json';
+  let list=[],sha=undefined;
+  const getRes=await fetch(apiUrl+'?ref='+GH_BRANCH,{headers});
+  if(getRes.ok){
+    const j=await getRes.json();
+    sha=j.sha;
+    try{ list=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,''))))); }catch(e){ list=[]; }
+  }
+  list=list.filter(a=>a.slug!==slug);
+  list.push({slug,name,pushedAt:Date.now()});
+  const jsonStr=JSON.stringify(list,null,2);
+  const base64=btoa(unescape(encodeURIComponent(jsonStr)));
+  const putRes=await fetch(apiUrl,{
+    method:'PUT',
+    headers:{...headers,'Content-Type':'application/json'},
+    body:JSON.stringify({
+      message:'Update live apps registry ('+slug+')',
+      content:base64,
+      branch:GH_BRANCH,
+      ...(sha?{sha}:{})
+    })
+  });
+  if(!putRes.ok){ const err=await putRes.json().catch(()=>({})); throw new Error(err.message||putRes.status); }
+}
+
+async function loadLiveAppsRegistry(){
+  try{
+    const res=await fetch('/apps.json',{cache:'no-store'});
+    if(!res.ok)return;
+    const list=await res.json();
+    const wrap=document.getElementById('liveAppsGrid');
+    if(!wrap||!Array.isArray(list)||!list.length)return;
+    wrap.innerHTML='';
+    list.sort((a,b)=>b.pushedAt-a.pushedAt).forEach(a=>{
+      const card=document.createElement('div');
+      card.className='appCard';
+      card.innerHTML='<div class="appHead"><div class="appIcon">🌐</div><div><h4></h4><small>/'+a.slug+'/</small></div></div>'+
+        '<div><span class="badge"><span class="dot"></span> Live</span></div>'+
+        '<div class="cardActions"><a class="btn primary" style="grid-column:1/-1;text-align:center;text-decoration:none" href="/'+a.slug+'/" target="_blank" rel="noopener">🔗 Open App</a></div>';
+      card.querySelector('h4').textContent=a.name;
+      wrap.appendChild(card);
+    });
+    document.getElementById('liveAppsSection')?.classList.remove('hidden');
+  }catch(e){}
+}
+
+async function downloadAppZip(slug){
+  const r=await getAppRecord(slug);
+  if(!r)return;
+  const url=URL.createObjectURL(r.zipBlob);
+  const a=document.createElement('a');
+  a.href=url;a.download=r.slug+'.zip';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+let currentZip=null, currentZipSlug=null, currentZipFileName=null;
+const ZIP_TEXT_EXT=['html','htm','css','js','json','md','txt','svg','xml','yml','yaml'];
+async function openZipViewer(slug){
+  const r=await getAppRecord(slug);
+  if(!r)return;
+  currentZipSlug=slug;
+  currentZip=await JSZip.loadAsync(r.zipBlob);
+  const list=document.getElementById('zipFileList');
+  list.innerHTML='';
+  const names=Object.keys(currentZip.files).filter(n=>!currentZip.files[n].dir).sort();
+  if(!names.length){
+    list.innerHTML='<div style="color:var(--muted);padding:8px">This ZIP has no files.</div>';
+  }
+  names.forEach(n=>{
+    const item=document.createElement('div');
+    item.className='zipFileItem';
+    item.textContent=n;
+    item.onclick=()=>openZipFile(n);
+    list.appendChild(item);
+  });
+  document.getElementById('zipViewerTitle').textContent=r.name+' — files';
+  document.getElementById('zipEditorWrap').classList.add('hidden');
+  document.getElementById('zipEditorHint').classList.remove('hidden');
+  document.getElementById('zipViewerModal').classList.remove('hidden');
+}
+function closeZipViewer(){
+  document.getElementById('zipViewerModal').classList.add('hidden');
+  currentZip=null;currentZipSlug=null;currentZipFileName=null;
+}
+async function openZipFile(name){
+  const ext=(name.split('.').pop()||'').toLowerCase();
+  if(!ZIP_TEXT_EXT.includes(ext)){
+    alert('Yeh file type (.'+ext+') yahan edit nahi ho sakti — ZIP download karke kisi code editor mein edit karein.');
+    return;
+  }
+  const content=await currentZip.file(name).async('string');
+  currentZipFileName=name;
+  document.getElementById('zipEditorFileName').textContent=name;
+  document.getElementById('zipEditorTextarea').value=content;
+  document.getElementById('zipEditorHint').classList.add('hidden');
+  document.getElementById('zipEditorWrap').classList.remove('hidden');
+}
+async function saveZipFileEdit(){
+  if(!currentZip||!currentZipFileName)return;
+  const newContent=document.getElementById('zipEditorTextarea').value;
+  currentZip.file(currentZipFileName,newContent);
+  const blob=await currentZip.generateAsync({type:'blob'});
+  const r=await getAppRecord(currentZipSlug);
+  if(!r)return;
+  r.zipBlob=blob;
+  r.savedAt=Date.now();
+  await saveAppRecord(r);
+  alert('"'+currentZipFileName+'" save ho gaya — "'+r.name+'" ki updated ZIP is browser mein store ho gayi hai. GitHub par change bhejne ke liye "Download ZIP" karein.');
+  document.getElementById('zipEditorWrap').classList.add('hidden');
+  document.getElementById('zipEditorHint').classList.remove('hidden');
+  await renderSavedApps();
+}
+function cancelZipFileEdit(){
+  document.getElementById('zipEditorWrap').classList.add('hidden');
+  document.getElementById('zipEditorHint').classList.remove('hidden');
+  currentZipFileName=null;
+}
+
+/* ===== Hidden Super Admin Backend ===== */
+let superAdminUnlocked=false;
+let secretTapCount=0;
+let secretTapTimer=null;
+let adminIdleTimer=null;
+const SUPER_ADMIN_PASSWORD='Blissmis123jaipur';
+
+function openSuperAdminModal(){
+  document.getElementById('superAdminModal')?.classList.remove('hidden');
+  const p=document.getElementById('superAdminPassword');
+  if(p){p.value='';setTimeout(()=>p.focus(),50);}
+  const e=document.getElementById('superAdminError');
+  if(e)e.style.display='none';
+}
+function closeSuperAdminModal(){
+  document.getElementById('superAdminModal')?.classList.add('hidden');
+}
+function showSuperAdminControls(){
+  document.querySelectorAll('.superAdminOnly').forEach(el=>el.classList.remove('hidden'));
+  loadGreenApiCreds();
+  loadGithubToken();
+  refreshAdminAuthStatus();
+}
+function saveGreenApiCreds(){
+  const instance=document.getElementById('greenApiInstance')?.value||'';
+  const token=document.getElementById('greenApiToken')?.value||'';
+  localStorage.setItem('greenApiInstance',instance);
+  localStorage.setItem('greenApiToken',token);
+  const s=document.getElementById('greenApiSaved');
+  if(s){s.style.display='block';setTimeout(()=>s.style.display='none',2000);}
+}
+function loadGreenApiCreds(){
+  const instance=document.getElementById('greenApiInstance');
+  const token=document.getElementById('greenApiToken');
+  if(instance)instance.value=localStorage.getItem('greenApiInstance')||'';
+  if(token)token.value=localStorage.getItem('greenApiToken')||'';
+}
+function clearGreenApiCreds(){
+  localStorage.removeItem('greenApiInstance');
+  localStorage.removeItem('greenApiToken');
+  const instance=document.getElementById('greenApiInstance');
+  const token=document.getElementById('greenApiToken');
+  if(instance)instance.value='';
+  if(token)token.value='';
+}
+function hideSuperAdminControls(){
+  superAdminUnlocked=false;
+  document.querySelectorAll('.superAdminOnly').forEach(el=>el.classList.add('hidden'));
+  closeSuperAdminModal();
+}
+function resetAdminIdleTimer(){
+  if(!superAdminUnlocked)return;
+  clearTimeout(adminIdleTimer);
+  adminIdleTimer=setTimeout(()=>{
+    hideSuperAdminControls();
+    alert('Super Admin backend locked due to inactivity.');
+  },4*60*1000);
+}
+function unlockSuperAdmin(){
+  const value=document.getElementById('superAdminPassword')?.value||'';
+  if(value!==SUPER_ADMIN_PASSWORD){
+    const e=document.getElementById('superAdminError');
+    if(e)e.style.display='block';
+    return;
+  }
+  superAdminUnlocked=true;
+  showSuperAdminControls();
+  closeSuperAdminModal();
+  resetAdminIdleTimer();
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  renderSavedApps();
+  loadLiveAppsRegistry();
+  const logo=document.getElementById('secretBlissOneLogo');
+  if(logo){
+    const secretTap=()=>{
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      secretTapTimer=setTimeout(()=>secretTapCount=0,1100);
+      if(secretTapCount>=3){
+        secretTapCount=0;
+        clearTimeout(secretTapTimer);
+        openSuperAdminModal();
+      }
+    };
+    logo.addEventListener('click',secretTap);
+    logo.addEventListener('touchend',secretTap,{passive:true});
+  }
+  ['click','keydown','touchstart','mousemove'].forEach(evt=>{
+    document.addEventListener(evt,()=>{if(superAdminUnlocked)resetAdminIdleTimer();},{passive:true});
+  });
+});
+
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>
